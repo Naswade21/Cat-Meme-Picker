@@ -54,14 +54,14 @@ header{
 
 /* controls */
 
-.emotion-radios{
+.select-options{
     display: flex;
     flex-direction: column;
     border: 1px solid #bcbcbc;
     border-radius: 5px;
 }
 
-.radio{
+.select{
     display: flex;
     align-items: center;
     border-bottom: 1px solid #bcbcbc;
@@ -73,12 +73,13 @@ header{
     border-top-right-radius: 5px;
 }
 
+/*
 .radio:last-child{
     border-bottom: 0;
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
 }
-
+*/
 label{
     font-size: 14px;
     padding: 3px;
@@ -88,12 +89,12 @@ label{
 
 .highlight{
     background-color: #fff0ee;
-    color: #bd301d;
+    color: #2E6F40;
     font-weight: bold;
-    accent-color: #bd301d;
+    accent-color: #66F000;
 }
 
-input[type="radio"]{
+select{
     cursor: pointer;
 }
 

@@ -1,18 +1,23 @@
 import { catsData } from '/data.js'
 
-const emotionRadios = document.getElementById('emotion-radios')
+const selectOptions = document.getElementById('select-options')
 const getImageBtn = document.getElementById('get-image-btn')
 const gifsOnlyOption = document.getElementById('gifs-only-option')
 const memeModalInner = document.getElementById('meme-modal-inner')
 const memeModal = document.getElementById('meme-modal')
 const memeModalCloseBtn = document.getElementById('meme-modal-close-btn')
 
-emotionRadios.addEventListener('change', highlightCheckedOption)
+selectOptions.addEventListener('change', checkedOption)
 
 memeModalCloseBtn.addEventListener('click', closeModal)
 
 getImageBtn.addEventListener('click', renderCat)
 
+function checkedOption(e){ //Select option adds highlight to the highlighted option --> changed to green
+    document.getElementById(e.target.id).classList.add('highlight')
+}
+
+/* If using radio options to highlight the option that was selected
 function highlightCheckedOption(e){
     const radios = document.getElementsByClassName('radio')
     for (let radio of radios){
@@ -20,7 +25,7 @@ function highlightCheckedOption(e){
     }
     document.getElementById(e.target.id).parentElement.classList.add('highlight')
 }
-
+*/
 function closeModal(){
     memeModal.style.display = 'none'
 }
@@ -50,8 +55,8 @@ function getSingleCatObject(){
 }
 
 function getMatchingCatsArray(){     
-    if(document.querySelector('input[type="radio"]:checked')){
-        const selectedEmotion = document.querySelector('input[type="radio"]:checked').value
+    if(document.querySelector(`#select-options option:checked`)){
+        const selectedEmotion = document.querySelector(`#select-options option:checked`).value
         const isGif = gifsOnlyOption.checked
         
         const matchingCatsArray = catsData.filter(function(cat){
@@ -81,24 +86,18 @@ function getEmotionsArray(cats){
 
 function renderEmotionsRadios(cats){
         
-    let radioItems = ``
+    let selectItems = ``
     const emotions = getEmotionsArray(cats)
     for (let emotion of emotions){
-        radioItems += `
-        <div class="radio">
-            <label for="${emotion}">${emotion}</label>
-            <input
-            type="radio"
-            id="${emotion}"
-            value="${emotion}"
-            name="emotions"
-            >
-        </div>`
+        selectItems += `
+            <option value="${emotion}">${emotion}</option>
+            `
     }
-    emotionRadios.innerHTML = radioItems
+    selectOptions.insertAdjacentHTML('beforeend',selectItems) //Better than innerHTML to add HTML and also get element by id/classname is two different methods entirely
 }
 
 renderEmotionsRadios(catsData)
+
 
 
 
